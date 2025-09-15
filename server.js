@@ -13,4 +13,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/sales', salesRoutes);
 
-app.listen(3000, () => console.log('🚀 Server running on port 3000'));
+app.listen(2000, '192.168.0.102', () => {
+  console.log('🚀 Server running at http://192.168.0.102:2000');
+});
