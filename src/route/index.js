@@ -1,56 +1,41 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Login from '@/pages/Login.vue'
-import LandingPage from '@/pages/LandingPage.vue'
-// Import other components as needed
-import Restock from '@/pages/Restock.vue'
-// import Penjualan from '@/components/Penjualan.vue'
+import LoginPage from '../pages/Login.vue'
+import LandingPage from '../pages/LandingPage.vue'
+import MainLayout from '../layouts/MainLayout.vue'
+import RestockDashboard from '../layouts/RestockDashboard.vue'
+import RestockProducts from '../layouts/RestockProducts.vue'
+import FinancialReport from '../layouts/FinancialReport.vue'
+import SalesDashboard from '../layouts/SalesDashboard.vue'
 
 const routes = [
+  { path: '/', redirect: '/login' },
+  { path: '/login', name: 'Login', component: LoginPage },
+  { path: '/landing', name: 'Landing', component: LandingPage },
   {
-    path: '/',
-    redirect: '/login',
-  },
-  {
-    path: '/login',
-    name: 'Login',
-    component: Login,
-    meta: {
-      requiresAuth: false,
-      title: 'Login',
-    },
-  },
-  {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: LandingPage,
-    meta: {
-      requiresAuth: true,
-      title: 'Dashboard',
-    },
-  },
-  {
-    path: '/restock',
-    name: 'Restock',
-    component: Restock, // Direct import
-    meta: {
-      requiresAuth: true,
-      title: 'Restock Barang',
-    },
-  },
-  {
-    path: '/penjualan',
-    name: 'Penjualan',
-    // component: Penjualan,
-    component: () => import('@/pages/Penjualan.vue'), // Lazy loading
-    meta: {
-      requiresAuth: true,
-      title: 'Penjualan',
-    },
-  },
-  {
-    // Catch all 404s and redirect to login
-    path: '/:pathMatch(.*)*',
-    redirect: '/login',
+    path: '/app',
+    component: MainLayout,
+    children: [
+      {
+        path: 'restock/dashboard',
+        name: 'RestockDashboard',
+        component: RestockDashboard,
+      },
+      {
+        path: 'restock/products',
+        name: 'Products',
+        component: RestockProducts,
+      },
+      {
+        path: 'restock/financial-report',
+        name: 'FinancialReport',
+        component: FinancialReport,
+      },
+      {
+        path: 'sales/dashboard',
+        name: 'SalesDashboard',
+        component: SalesDashboard,
+      },
+    ],
   },
 ]
 
@@ -59,54 +44,17 @@ const router = createRouter({
   routes,
 })
 
-// Navigation Guard
+// Auth guard
 router.beforeEach((to, from, next) => {
-  // Update document title
-  document.title = to.meta.title || 'Toko Management System'
+  const isLoggedIn = !!localStorage.getItem('authToken')
 
-  // Check if route requires authentication
-  if (to.matched.some((record) => record.meta.requiresAuth)) {
-    // Check if user is authenticated
-    const isAuthenticated = checkAuth()
-
-    if (!isAuthenticated) {
-      // Redirect to login page if not authenticated
-      next('/login')
-    } else {
-      next()
-    }
+  if (to.name !== 'Login' && !isLoggedIn) {
+    next({ name: 'Login' })
+  } else if (to.name === 'Login' && isLoggedIn) {
+    next({ name: 'Landing' })
   } else {
-    // If user is already authenticated and trying to access login page
-    if (to.path === '/login' && checkAuth()) {
-      next('/dashboard')
-    } else {
-      next()
-    }
+    next()
   }
 })
-
-// Helper function to check authentication
-function checkAuth() {
-  // Check if user token exists in localStorage
-  const token = localStorage.getItem('authToken')
-
-  if (!token) {
-    return false
-  }
-
-  // Optional: Add token validation logic here
-  try {
-    // You can add JWT token validation here
-    // const decodedToken = jwt_decode(token)
-    // const currentTime = Date.now() / 1000
-    // return decodedToken.exp > currentTime
-
-    return true
-  } catch (error) {
-    // If token is invalid, remove it
-    localStorage.removeItem('authToken')
-    return false
-  }
-}
 
 export default router

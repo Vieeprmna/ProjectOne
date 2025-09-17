@@ -3,39 +3,16 @@
     <div
       class="bg-white rounded-lg shadow-lg overflow-hidden max-w-4xl w-full flex"
     >
-      <!-- Left side - Illustration -->
+      <!-- Left side - Illustration (pakai gambar) -->
       <div
         class="hidden md:flex md:w-1/2 bg-gray-50 items-center justify-center p-8"
       >
         <div class="text-center">
-          <!-- Cat illustration placeholder - you can replace with actual image -->
-          <div
-            class="w-64 h-64 mx-auto mb-4 bg-gray-200 rounded-lg flex items-center justify-center"
-          >
-            <svg
-              class="w-32 h-32 text-gray-400"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
-              ></path>
-            </svg>
-          </div>
-          <!-- Heart decoration -->
-          <div class="flex justify-center">
-            <svg
-              class="w-8 h-8 text-pink-400"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-                clip-rule="evenodd"
-              ></path>
-            </svg>
-          </div>
+          <img
+            src="../assets/image/kucing-login.png"
+            alt="Login Illustration"
+            class="w-[500px] h-[500px] object-contain mx-auto"
+          />
         </div>
       </div>
 
@@ -140,133 +117,68 @@
 </template>
 
 <script>
+import { login } from '../api/api.js'
+import { toast } from 'vue3-toastify'
+import 'vue3-toastify/dist/index.css'
+
 export default {
-  name: 'Login',
+  name: 'LoginPage',
   data() {
     return {
       username: '',
       password: '',
       isLoading: false,
-      errorMessage: '',
-      successMessage: '',
-    }
-  },
-  mounted() {
-    // Clear any existing error messages
-    this.clearMessages()
-
-    // Check if already authenticated
-    if (this.checkAuth()) {
-      this.$router.push('/dashboard')
     }
   },
   methods: {
     async handleLogin() {
-      // Prevent double submission
       if (this.isLoading) return
 
-      // Clear previous messages
-      this.clearMessages()
-
-      // Basic validation
       if (!this.username.trim() || !this.password.trim()) {
-        this.errorMessage = 'Please fill in all fields'
+        toast.error('Please fill in all fields')
         return
       }
 
       this.isLoading = true
 
       try {
-        // Simulate API call - Replace with your actual login logic
-        await this.simulateLoginAPI()
-
-        // For development/testing purposes - Remove this in production
-        if (this.username === 'admin' && this.password === 'admin') {
-          // Generate a mock token
-          const mockToken = 'mock-jwt-token-' + Date.now()
-
-          // Store authentication token
-          localStorage.setItem('authToken', mockToken)
-          localStorage.setItem('username', this.username)
-
-          this.successMessage = 'Login successful! Redirecting...'
-
-          // Redirect to dashboard after short delay
-          setTimeout(() => {
-            this.$router.push('/dashboard')
-          }, 1000)
-        } else {
-          throw new Error('Invalid username or password')
-        }
-
-        // Real API implementation would look like this:
-        /*
-        const response = await fetch('/api/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            username: this.username,
-            password: this.password
-          })
+        const data = await login({
+          username: this.username,
+          password: this.password,
         })
 
-        const data = await response.json()
+        // simpan token biar Auth Guard bisa jalan
+        localStorage.setItem('authToken', data.token)
+        localStorage.setItem('username', data.username)
 
-        if (response.ok) {
-          // Store authentication token
-          localStorage.setItem('authToken', data.token)
-          localStorage.setItem('username', data.username)
-          
-          this.successMessage = 'Login successful! Redirecting...'
-          
-          // Redirect to dashboard
-          setTimeout(() => {
-            this.$router.push('/dashboard')
-          }, 1000)
-        } else {
-          throw new Error(data.message || 'Login failed')
-        }
-        */
+        toast.success('Login successful! Redirecting...')
+
+        // ✅ redirect ke LandingPage
+        setTimeout(() => {
+          this.$router.push('/landing')
+        }, 1000)
       } catch (error) {
         console.error('Login error:', error)
-        this.errorMessage = error.message || 'Login failed. Please try again.'
+        toast.error(
+          error.response?.data?.error || error.message || 'Login failed.'
+        )
       } finally {
         this.isLoading = false
       }
-    },
-
-    async simulateLoginAPI() {
-      // Simulate network delay
-      return new Promise((resolve) => setTimeout(resolve, 1500))
-    },
-
-    clearMessages() {
-      this.errorMessage = ''
-      this.successMessage = ''
-    },
-
-    checkAuth() {
-      const token = localStorage.getItem('authToken')
-      return !!token
     },
   },
 }
 </script>
 
 <style scoped>
-/* Additional custom styles */
 .transition {
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
-
 .animate-spin {
   animation: spin 1s linear infinite;
 }
-
 @keyframes spin {
   from {
     transform: rotate(0deg);

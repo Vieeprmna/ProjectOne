@@ -1,5 +1,6 @@
+<!-- App.vue -->
 <template>
-  <div id="app">
+  <div id="app" class="min-h-screen">
     <router-view />
   </div>
 </template>
@@ -9,11 +10,3 @@ export default {
   name: 'App',
 }
 </script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-</style>

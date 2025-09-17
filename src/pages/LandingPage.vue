@@ -14,17 +14,15 @@
 
       <!-- Menu Cards -->
       <div class="flex flex-wrap gap-8 justify-center">
-        <!-- Restock Barang Card -->
+        <!-- Restock -->
         <div
           @click="navigateToRestock"
           class="bg-white rounded-lg shadow-lg p-8 w-64 cursor-pointer transform hover:scale-105 transition duration-300 hover:shadow-xl"
         >
-          <!-- Icon -->
           <div class="flex justify-center mb-6">
             <div
               class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center"
             >
-              <!-- Restock Icon -->
               <svg
                 class="w-8 h-8 text-white"
                 fill="currentColor"
@@ -36,24 +34,20 @@
               </svg>
             </div>
           </div>
-
-          <!-- Title -->
           <h2 class="text-center text-xl font-semibold text-gray-800">
             Restock<br />Barang
           </h2>
         </div>
 
-        <!-- Penjualan Card -->
+        <!-- Penjualan -->
         <div
           @click="navigateToPenjualan"
           class="bg-white rounded-lg shadow-lg p-8 w-64 cursor-pointer transform hover:scale-105 transition duration-300 hover:shadow-xl"
         >
-          <!-- Icon -->
           <div class="flex justify-center mb-6">
             <div
               class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center"
             >
-              <!-- Money Bag Icon -->
               <svg
                 class="w-8 h-8 text-white"
                 fill="currentColor"
@@ -67,15 +61,13 @@
               </svg>
             </div>
           </div>
-
-          <!-- Title -->
           <h2 class="text-center text-xl font-semibold text-gray-800">
             Penjualan
           </h2>
         </div>
       </div>
 
-      <!-- Welcome Message -->
+      <!-- Welcome -->
       <div class="mt-12 text-center">
         <p class="text-white text-lg">
           Selamat datang di sistem manajemen toko
@@ -91,35 +83,17 @@
 <script>
 export default {
   name: 'LandingPage',
-  mounted() {
-    // Check if user is authenticated
-    // You can add authentication check here
-    console.log('Landing page loaded')
-  },
   methods: {
     navigateToRestock() {
-      // Navigate to restock page
-      this.$router.push('/restock')
+      this.$router.push('/app/restock/dashboard')
     },
-
     navigateToPenjualan() {
-      // Navigate to penjualan page
-      this.$router.push('/penjualan')
+      this.$router.push('/app/sales/dashboard')
     },
-
     handleLogout() {
-      // Add logout logic here
-      // Example: Clear user session, remove tokens, etc.
-
-      // Confirm logout
-      if (confirm('Apakah Anda yakin ingin logout?')) {
-        // Clear authentication data
-        localStorage.removeItem('authToken')
-        // this.$store.dispatch('auth/logout');
-
-        // Redirect to login page
-        this.$router.push('/login')
-      }
+      localStorage.removeItem('authToken')
+      localStorage.removeItem('username')
+      this.$router.push('/login')
     },
   },
 }
