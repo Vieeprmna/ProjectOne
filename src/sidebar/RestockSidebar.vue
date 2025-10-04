@@ -18,10 +18,10 @@
       <ul class="space-y-2">
         <li>
           <router-link
-            to="/restock/dashboard"
+            to="/app/restock/dashboard"
             class="flex items-center px-4 py-3 rounded-lg transition-colors"
             :class="
-              isActiveRoute('/restock/dashboard')
+              isActiveRoute('/app/restock/dashboard')
                 ? 'bg-orange-100 text-orange-700 border-r-4 border-orange-500'
                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-800'
             "
@@ -33,10 +33,10 @@
 
         <li>
           <router-link
-            to="/restock/products"
+            to="/app/restock/products"
             class="flex items-center px-4 py-3 rounded-lg transition-colors"
             :class="
-              isActiveRoute('/restock/products')
+              isActiveRoute('/app/restock/products')
                 ? 'bg-orange-100 text-orange-700 border-r-4 border-orange-500'
                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-800'
             "
@@ -48,10 +48,10 @@
 
         <li>
           <router-link
-            to="/restock/financial-report"
+            to="/app/restock/financial-report"
             class="flex items-center px-4 py-3 rounded-lg transition-colors"
             :class="
-              isActiveRoute('/restock/financial-report')
+              isActiveRoute('/app/restock/financial-report')
                 ? 'bg-orange-100 text-orange-700 border-r-4 border-orange-500'
                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-800'
             "
@@ -74,10 +74,10 @@
         <div class="ml-3">
           <p class="text-sm font-medium text-gray-700">Admin Restock</p>
           <button
-            @click="$emit('logout')"
+            @click="logout"
             class="text-xs text-red-500 hover:text-red-700"
           >
-            Logout
+            Kembali
           </button>
         </div>
       </div>
@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   HomeIcon,
   UserIcon,
@@ -102,16 +102,22 @@ export default {
     ChartBarIcon,
     ClipboardDocumentListIcon,
   },
-  emits: ['logout'],
   setup() {
     const route = useRoute()
+    const router = useRouter()
 
     const isActiveRoute = (path) => {
       return route.path === path
     }
 
+    const logout = () => {
+      localStorage.removeItem('authToken') // hapus token login
+      router.push('/landing') // redirect ke LandingPage
+    }
+
     return {
       isActiveRoute,
+      logout,
     }
   },
 }

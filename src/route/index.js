@@ -1,11 +1,21 @@
+// src/route/index.js
 import { createRouter, createWebHistory } from 'vue-router'
+
+// Pages
 import LoginPage from '../pages/Login.vue'
 import LandingPage from '../pages/LandingPage.vue'
+
+// Layout
 import MainLayout from '../layouts/MainLayout.vue'
-import RestockDashboard from '../layouts/RestockDashboard.vue'
-import RestockProducts from '../layouts/RestockProducts.vue'
-import FinancialReport from '../layouts/FinancialReport.vue'
-import SalesDashboard from '../layouts/SalesDashboard.vue'
+
+// Restock
+import RestockDashboard from '../components/RestockDashboard.vue'
+import RestockProducts from '../components/RestockProducts.vue'
+import FinancialReport from '../components/FinancialReport.vue'
+
+// Sales
+import SalesDashboard from '../components/SalesDashboard.vue'
+import SalesTransaksi from '../components/SalesTransaksi.vue'
 
 const routes = [
   { path: '/', redirect: '/login' },
@@ -15,6 +25,7 @@ const routes = [
     path: '/app',
     component: MainLayout,
     children: [
+      // RESTOCK ROUTES
       {
         path: 'restock/dashboard',
         name: 'RestockDashboard',
@@ -30,10 +41,17 @@ const routes = [
         name: 'FinancialReport',
         component: FinancialReport,
       },
+
+      // SALES ROUTES
       {
         path: 'sales/dashboard',
         name: 'SalesDashboard',
         component: SalesDashboard,
+      },
+      {
+        path: 'sales/transaksi',
+        name: 'SalesTransaksi',
+        component: SalesTransaksi,
       },
     ],
   },
